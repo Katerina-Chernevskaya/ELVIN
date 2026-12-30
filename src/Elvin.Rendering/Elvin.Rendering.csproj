@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Content Include="../../assets/character/manifest.json;../../assets/character/manifest-additions.json;../../assets/character/manifest-perch.json;../../assets/character/**/*.png"
+             LinkBase="assets/character" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../Elvin.Core/Elvin.Core.csproj" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+  </ItemGroup>
+</Project>

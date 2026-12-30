@@ -1,0 +1,113 @@
+{
+  "version": "4B.1-preview-v2",
+  "baseVersion": "3.0-preview",
+  "canvas": {
+    "width": 384,
+    "height": 384
+  },
+  "anchor": {
+    "x": 192,
+    "y": 340
+  },
+  "nativeFacing": "Right",
+  "mirrorForLeft": true,
+  "palettes": [
+    "Original",
+    "RoyalAmethyst"
+  ],
+  "clips": {
+    "ReclineBlink": {
+      "durationMs": 310,
+      "loop": false,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        90,
+        130,
+        90
+      ],
+      "kind": "Micro",
+      "fromPose": "Recline",
+      "toPose": "Recline",
+      "pathPattern": "frames/{palette}/ReclineBlink/{index:02}.png"
+    },
+    "SitAlert": {
+      "durationMs": 650,
+      "loop": false,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        100,
+        450,
+        100
+      ],
+      "kind": "Reaction",
+      "fromPose": "Sit",
+      "toPose": "Sit",
+      "pathPattern": "frames/{palette}/SitAlert/{index:02}.png",
+      "note": "Ear twitch only; the entire face and eyes remain pixel-identical."
+    },
+    "ReclineToSit": {
+      "durationMs": 740,
+      "loop": false,
+      "frameCount": 5,
+      "frameDurationsMs": [
+        100,
+        180,
+        180,
+        180,
+        100
+      ],
+      "kind": "Transition",
+      "fromPose": "Recline",
+      "toPose": "Sit",
+      "pathPattern": "frames/{palette}/ReclineToSit/{index:02}.png"
+    },
+    "SitToRecline": {
+      "durationMs": 740,
+      "loop": false,
+      "frameCount": 5,
+      "frameDurationsMs": [
+        100,
+        180,
+        180,
+        180,
+        100
+      ],
+      "kind": "Transition",
+      "fromPose": "Sit",
+      "toPose": "Recline",
+      "pathPattern": "frames/{palette}/SitToRecline/{index:02}.png"
+    },
+    "ReclineToSleep": {
+      "durationMs": 1250,
+      "loop": false,
+      "frameCount": 5,
+      "frameDurationsMs": [
+        100,
+        350,
+        350,
+        350,
+        100
+      ],
+      "kind": "Transition",
+      "fromPose": "Recline",
+      "toPose": "Sleep",
+      "pathPattern": "frames/{palette}/ReclineToSleep/{index:02}.png"
+    },
+    "SleepToRecline": {
+      "durationMs": 740,
+      "loop": false,
+      "frameCount": 5,
+      "frameDurationsMs": [
+        100,
+        180,
+        180,
+        180,
+        100
+      ],
+      "kind": "Reaction",
+      "fromPose": "Sleep",
+      "toPose": "Recline",
+      "pathPattern": "frames/{palette}/SleepToRecline/{index:02}.png"
+    }
+  }
+}

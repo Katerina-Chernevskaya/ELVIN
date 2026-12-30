@@ -1,0 +1,23 @@
+name: Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - run: ./tools/VerifyAssets.ps1
+      - run: dotnet restore Elvin.slnx --locked-mode -p:NuGetAuditMode=all -warnaserror
+      - run: dotnet build Elvin.slnx -c Release --no-restore -warnaserror
+      - run: dotnet test Elvin.slnx -c Release --no-build
+      - run: dotnet publish src/Elvin.App -c Release --no-build -o artifacts
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: elvin-windows-framework-dependent
+          path: artifacts/

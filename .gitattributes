@@ -1,0 +1,6 @@
+assets/branding/README.md -text
+assets/character/manifest.json -text
+assets/character/manifest-*.json -text
+assets/character/**/*.png binary
+assets/branding/**/*.png binary
+assets/branding/*.ico binary

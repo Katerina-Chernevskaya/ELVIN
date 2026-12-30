@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Elvin.App/Elvin.App.csproj" />
+    <Project Path="src/Elvin.Core/Elvin.Core.csproj" />
+    <Project Path="src/Elvin.Rendering/Elvin.Rendering.csproj" />
+    <Project Path="src/Elvin.Windows/Elvin.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Elvin.Core.Tests/Elvin.Core.Tests.csproj" />
+  </Folder>
+</Solution>

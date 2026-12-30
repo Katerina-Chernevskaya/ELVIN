@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.txt;../../Directory.Build.props;../../.github/workflows/package.yml" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../installer/Elvin.iss" Link="installer/Elvin.iss" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../assets/branding/**/*" LinkBase="assets/branding" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <ProjectReference Include="../../src/Elvin.Core/Elvin.Core.csproj" />
+    <ProjectReference Include="../../src/Elvin.Rendering/Elvin.Rendering.csproj" />
+  </ItemGroup>
+</Project>

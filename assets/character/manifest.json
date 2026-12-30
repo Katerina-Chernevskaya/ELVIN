@@ -1,0 +1,79 @@
+{
+  "version": "3.0-preview",
+  "canvas": {
+    "width": 384,
+    "height": 384
+  },
+  "anchor": {
+    "x": 192,
+    "y": 340
+  },
+  "nativeFacing": "Right",
+  "mirrorForLeft": true,
+  "palettes": [
+    "Original",
+    "RoyalAmethyst"
+  ],
+  "clips": {
+    "Trot": {
+      "durationMs": 600,
+      "loop": true,
+      "frameCount": 1,
+      "frameDurationsMs": [
+        600
+      ],
+      "pathPattern": "frames/{palette}/Trot/{index:02}.png",
+      "note": "Static regal reclining sphinx pose while Following; no gait or leg animation."
+    },
+    "Blink": {
+      "durationMs": 3000,
+      "loop": true,
+      "frameCount": 4,
+      "frameDurationsMs": [
+        2400,
+        120,
+        120,
+        360
+      ],
+      "pathPattern": "frames/{palette}/Blink/{index:02}.png",
+      "note": "Fixed whole-body base; only eye region changes."
+    },
+    "Rest": {
+      "durationMs": 4000,
+      "loop": true,
+      "frameCount": 4,
+      "frameDurationsMs": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pathPattern": "frames/{palette}/Rest/{index:02}.png",
+      "note": "Fixed whole-body base; only tail region changes."
+    },
+    "Breathe": {
+      "durationMs": 4000,
+      "loop": true,
+      "frameCount": 4,
+      "frameDurationsMs": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pathPattern": "frames/{palette}/Breathe/{index:02}.png"
+    },
+    "Alert": {
+      "durationMs": 1000,
+      "loop": false,
+      "frameCount": 4,
+      "frameDurationsMs": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "pathPattern": "frames/{palette}/Alert/{index:02}.png"
+    }
+  }
+}

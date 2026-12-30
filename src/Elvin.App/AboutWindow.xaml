@@ -1,0 +1,30 @@
+<Window x:Class="Elvin.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About ELVIN" ThemeMode="Light" UseLayoutRounding="True"
+        WindowStartupLocation="CenterScreen" Width="456" SizeToContent="Height"
+        MinWidth="336" MaxHeight="560" FontFamily="Segoe UI" FontSize="14" Foreground="#272333">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24">
+      <DockPanel Margin="0,0,0,18">
+        <Image x:Name="Portrait" Source="/Avatar.png" Width="96" Height="96" Margin="0,0,18,0"
+               AutomationProperties.Name="Royal Amethyst portrait of Elvin" />
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="ELVIN" FontWeight="SemiBold" FontSize="30" Foreground="#69439A" />
+          <TextBlock Text="Desktop Companion" FontSize="16" />
+          <TextBlock x:Name="VersionLabel" Margin="0,4,0,0" />
+        </StackPanel>
+      </DockPanel>
+      <TextBlock x:Name="Identity" TextWrapping="Wrap" />
+      <TextBlock Margin="0,10" TextWrapping="Wrap" Text="Source code license: MIT · Artwork excluded" />
+      <TextBlock Text="Build commit" FontWeight="SemiBold" />
+      <TextBox x:Name="Revision" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas"
+               AutomationProperties.Name="Build commit" Margin="0,4,0,14" />
+      <WrapPanel>
+        <Button Click="OpenProject" Margin="0,0,8,8" Content="_GitHub link" />
+        <Button Click="OpenNotices" Margin="0,0,0,8" Content="Third-party _notices" />
+      </WrapPanel>
+      <Button HorizontalAlignment="Right" Width="90" IsCancel="True" Click="CloseWindow" Content="_Close" />
+    </StackPanel>
+  </ScrollViewer>
+</Window>

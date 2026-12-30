@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/branding/elvin.ico</ApplicationIcon>
+    <Product>ELVIN</Product>
+    <AssemblyTitle>ELVIN Desktop Companion</AssemblyTitle>
+    <Description>ELVIN Desktop Companion</Description>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="../../assets/branding/png/elvin-256.png" Link="Avatar.png" />
+    <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../Elvin.Core/Elvin.Core.csproj" />
+    <ProjectReference Include="../Elvin.Windows/Elvin.Windows.csproj" />
+    <ProjectReference Include="../Elvin.Rendering/Elvin.Rendering.csproj" />
+  </ItemGroup>
+</Project>

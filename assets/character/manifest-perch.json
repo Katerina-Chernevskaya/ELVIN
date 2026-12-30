@@ -1,0 +1,116 @@
+{
+  "version": "5C-preview-v1",
+  "baseVersion": "3.0-preview",
+  "requiresAnimationAddon": "4B.1-preview-v2",
+  "canvas": {
+    "width": 384,
+    "height": 384
+  },
+  "anchor": {
+    "x": 192,
+    "y": 267
+  },
+  "anchorMeaning": "Window ledge. Hanging paw intentionally extends below anchor. Only for WindowAnchor source.",
+  "nativeFacing": "Right",
+  "mirrorForLeft": false,
+  "palettes": [
+    "Original",
+    "RoyalAmethyst"
+  ],
+  "clips": {
+    "PerchRest": {
+      "kind": "Loop",
+      "fromPose": "PerchRest",
+      "toPose": "PerchRest",
+      "durationMs": 2000,
+      "loop": true,
+      "frameCount": 1,
+      "frameDurationsMs": [
+        2000
+      ],
+      "pathPattern": "frames/{palette}/PerchRest/{index:02}.png"
+    },
+    "PerchBlink": {
+      "kind": "Micro",
+      "fromPose": "PerchRest",
+      "toPose": "PerchRest",
+      "durationMs": 310,
+      "loop": false,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        90,
+        130,
+        90
+      ],
+      "pathPattern": "frames/{palette}/PerchBlink/{index:02}.png"
+    },
+    "PerchTail": {
+      "kind": "Micro",
+      "fromPose": "PerchRest",
+      "toPose": "PerchRest",
+      "durationMs": 950,
+      "loop": false,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        250,
+        450,
+        250
+      ],
+      "pathPattern": "frames/{palette}/PerchTail/{index:02}.png"
+    },
+    "PerchSleep": {
+      "kind": "Loop",
+      "fromPose": "PerchSleep",
+      "toPose": "PerchSleep",
+      "durationMs": 2000,
+      "loop": true,
+      "frameCount": 1,
+      "frameDurationsMs": [
+        2000
+      ],
+      "pathPattern": "frames/{palette}/PerchSleep/{index:02}.png"
+    },
+    "PerchBreathing": {
+      "kind": "Micro",
+      "fromPose": "PerchSleep",
+      "toPose": "PerchSleep",
+      "durationMs": 2800,
+      "loop": true,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        900,
+        1000,
+        900
+      ],
+      "pathPattern": "frames/{palette}/PerchBreathing/{index:02}.png"
+    },
+    "PerchWake": {
+      "kind": "Transition",
+      "fromPose": "PerchSleep",
+      "toPose": "PerchRest",
+      "durationMs": 520,
+      "loop": false,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        120,
+        280,
+        120
+      ],
+      "pathPattern": "frames/{palette}/PerchWake/{index:02}.png"
+    },
+    "PerchFallAsleep": {
+      "kind": "Transition",
+      "fromPose": "PerchRest",
+      "toPose": "PerchSleep",
+      "durationMs": 520,
+      "loop": false,
+      "frameCount": 3,
+      "frameDurationsMs": [
+        120,
+        280,
+        120
+      ],
+      "pathPattern": "frames/{palette}/PerchFallAsleep/{index:02}.png"
+    }
+  }
+}
