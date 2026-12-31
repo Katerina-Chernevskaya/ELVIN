@@ -1,5 +1,7 @@
 # ELVIN 1.0.0
 
+**Platform validation:** Manual installation succeeded on Windows ARM64 on December 31, 2026. Native ARM64 application startup passed a separate smoke test. Automated installer lifecycle checks passed on hosted Windows x64.
+
 Developer and publisher: Katerina Chernevskaya · © 2026 Katerina Chernevskaya.
 
 Verify `Get-FileHash .\ELVIN-1.0.0-Setup-win-arm64.exe -Algorithm SHA256` (substitute x64 as appropriate) against `SHA256SUMS.txt`. Stop on mismatch or if Windows blocks installation. Do not disable security protections. No telemetry or automatic uploads. See [privacy](https://github.com/Katerina-Chernevskaya/ELVIN/blob/main/PRIVACY.md) and [security reporting](https://github.com/Katerina-Chernevskaya/ELVIN/security/policy).

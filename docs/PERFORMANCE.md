@@ -66,7 +66,7 @@ dotnet build tools/Probe -c Release -warnaserror -o artifacts/ProbeCurrent
 & .\artifacts\ProbeCurrent\Probe.exe 60 stress > artifacts/stress.csv
 ```
 
-Check exit code after each command. For a longer optional run replace `60 stress` with `3600 stress` (cycles, each at least one second plus UI costs); compare ten-minute blocks of private bytes, managed allocation, handles and threads after warm-up. Retain sample durations. Profile real desktop behavior separately using Diagnostics and Task Manager. Actual startup after sign-out/restart remains unverified. Physical sleep/hibernate, lock/unlock, monitor changes, external-window races and long unattended operation are deferred. See [manual steps](../README.md#phase-6b-manual-acceptance).
+Check exit code after each command. For a longer optional run replace `60 stress` with `3600 stress` (cycles, each at least one second plus UI costs); compare ten-minute blocks of private bytes, managed allocation, handles and threads after warm-up. Retain sample durations. Profile real desktop behavior separately using Diagnostics and Task Manager. Actual startup after sign-out/restart remains unverified. Physical sleep/hibernate, lock/unlock, monitor changes, external-window races and long unattended operation are deferred. See [manual steps](DESKTOP-CHECKLISTS.md#phase-6b-manual-acceptance).
 
 ## Scenario measurements: 6A versus final post-commit 6B
 
