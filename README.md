@@ -12,7 +12,7 @@ Download the matching installer and `SHA256SUMS.txt` from [GitHub Releases](http
 
 **Developer and publisher:** Katerina Chernevskaya · © 2026 Katerina Chernevskaya. Free independent project developed with AI assistance. [MIT](LICENSE) covers original software, **not** [artwork and branding](docs/ASSET-PROVENANCE.md) or [third-party components](docs/LICENSE-AUDIT.md). No ads, telemetry, subscription or automatic updates.
 
-Match **Settings → System → About → System type** to the ARM64 or x64 installer, verify SHA-256, exit any running copy and install as yourself. No separate runtime needed. Open ELVIN from Start, then right-click the purple portrait near the clock for placement, appearance, Settings, Diagnostics or About. Following intentionally uses a reclining pose. Fullscreen detection and window support are best effort; checksums do not authenticate the publisher.
+Match **Settings → System → About → System type** to the ARM64 or x64 installer, verify SHA-256, exit any running copy and install as yourself. Install the matching [Microsoft .NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) first (Windows ARM64 or x64, latest stable 10.0.x, minimum 10.0.16). ELVIN does not include or download it. Open ELVIN from Start, then right-click the purple portrait near the clock for placement, appearance, Settings, Diagnostics or About. Following intentionally uses a reclining pose. Fullscreen detection and window support are best effort; checksums do not authenticate the publisher.
 
 [User guide](docs/USER-GUIDE.md) · [Release notes](CHANGELOG.md) · [Release procedure](docs/RELEASING.md) · [Development journey](docs/DEVELOPMENT-JOURNEY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
@@ -55,7 +55,7 @@ The [branding inventory](assets/branding/README.md) is separate from character a
 
 ## Launch
 
-After building, run `dotnet run --project src/Elvin.App -c Release --no-build` in a normal PowerShell session. Alternatively run `dotnet publish src/Elvin.App -c Release --no-build -o artifacts` and open `artifacts\Elvin.App.exe`. Keep the entire publish folder together. The framework-dependent Windows CI artifact requires the matching .NET 10 Desktop Runtime, not the SDK. No network connection is needed to run the published app.
+After building, run `dotnet run --project src/Elvin.App -c Release --no-build` in a normal PowerShell session. Alternatively run `dotnet publish src/Elvin.App -c Release --no-build -o artifacts` and open `artifacts\Elvin.App.exe`. Keep the entire publish folder together. The local publish folder requires the matching .NET 10 Desktop Runtime, not the SDK. No network connection is needed to run the published app.
 
 Right-click the Royal Amethyst portrait in the notification area (check hidden icons). **Appearance** switches between Original and Royal Amethyst. **Size** selects Small (96), Medium (128), Large (160) or Extra Large (192 logical pixels). Both apply immediately and save locally, including while paused. Pause hides the overlay and stops polling. Resume revalidates the selected mode. Exit closes the process. Launch only one instance during testing.
 

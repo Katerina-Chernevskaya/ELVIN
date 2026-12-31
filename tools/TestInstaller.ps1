@@ -18,9 +18,41 @@ function Invoke-Setup($File, $Tasks, [switch]$Reject) {
         Get-Content "$env:RUNNER_TEMP/elvin-setup.log" -Tail 12 -ErrorAction SilentlyContinue
         throw "Unexpected installer result $($result.ExitCode): $File"
     }
+    return $result.ExitCode
 }
 Invoke-Setup $arm '' -Reject
 if (Test-Path $root) { throw 'Wrong architecture installed' }
+function Assert-PrerequisiteFailure {
+    if ((Invoke-Setup $setup '' -Reject) -ne 7 -or (Test-Path $root) -or (Test-Path $start) -or
+        !(Select-String -Path "$env:RUNNER_TEMP/elvin-setup.log" -SimpleMatch 'ELVIN requires the .NET 10 Desktop Runtime for Windows X64')) {
+        throw 'Expected prerequisite exit 7, actionable log and no installation'
+    }
+}
+$previousRoot = $env:DOTNET_ROOT_X64
+$dotnetRoot = Split-Path (Get-Command dotnet.exe).Source
+$fixture = (New-Item "$env:RUNNER_TEMP/runtime-fixture" -ItemType Directory).FullName
+try {
+    $env:DOTNET_ROOT_X64 = $fixture
+    Assert-PrerequisiteFailure
+    $patch = Get-ChildItem "$dotnetRoot/shared/Microsoft.WindowsDesktop.App" -Directory |
+        Where-Object Name -Match '^10\.0\.\d+$' | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1 -ExpandProperty Name
+    if (!$patch) { throw 'Hosted Desktop Runtime required' }
+    foreach ($part in 'host/fxr','shared/Microsoft.NETCore.App') {
+        New-Item "$fixture/$part" -ItemType Directory -Force | Out-Null
+        Copy-Item "$dotnetRoot/$part/$patch" "$fixture/$part" -Recurse
+    }
+    Assert-PrerequisiteFailure
+    $desktopPath = 'shared/Microsoft.WindowsDesktop.App'
+    New-Item "$fixture/$desktopPath" -ItemType Directory -Force | Out-Null
+    Copy-Item "$dotnetRoot/$desktopPath/$patch" "$fixture/$desktopPath/$patch-preview" -Recurse
+    Assert-PrerequisiteFailure
+    New-Item "$fixture/$desktopPath/$patch" -ItemType Directory | Out-Null
+    Copy-Item "$dotnetRoot/$desktopPath/$patch/PresentationFramework.dll" "$fixture/$desktopPath/$patch"
+    Copy-Item "$dotnetRoot/$desktopPath/$patch/Microsoft.WindowsDesktop.App.runtimeconfig.json" "$fixture/$desktopPath/$patch"
+    Copy-Item "$Directory/win-arm64/Elvin.App.exe" "$fixture/$desktopPath/$patch/PresentationNative_cor3.dll"
+    Assert-PrerequisiteFailure
+    Write-Host 'Missing, base-only, preview and wrong-machine Desktop Runtime rejected before installation.'
+} finally { $env:DOTNET_ROOT_X64 = $previousRoot }
 Invoke-Setup $setup 'desktopicon'
 if (!(Test-Path $desktop) -or !(Test-Path $start)) { throw 'Missing shortcut' }
 foreach ($notice in 'LICENSE','ARTWORK-LICENSE.md','THIRD-PARTY-NOTICES.txt') {

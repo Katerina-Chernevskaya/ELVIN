@@ -36,8 +36,12 @@ CloseApplications=no
 RestartApplications=no
 MinVersion=10.0.19041
 #if Rid == "win-arm64"
+#define RuntimeArch "ARM64"
+#define Machine "$AA64"
 ArchitecturesAllowed=arm64
 #elif Rid == "win-x64"
+#define RuntimeArch "X64"
+#define Machine "$8664"
 ArchitecturesAllowed=x64os
 #else
   #error Unsupported Windows payload
@@ -186,12 +190,99 @@ begin
   end;
 end;
 
+function NativeBinary(Path: String): Boolean;
+var
+  Data: AnsiString;
+  Offset: Integer;
+begin
+  Result := False;
+  if not LoadStringFromFile(Path, Data) then exit;
+  if Length(Data) < 64 then exit;
+  if (Copy(Data, 1, 2) <> 'MZ') or (Ord(Data[63]) <> 0) or (Ord(Data[64]) <> 0) then exit;
+  Offset := Ord(Data[61]) + 256 * Ord(Data[62]);
+  if Length(Data) < Offset + 6 then exit;
+  Result := (Copy(Data, Offset + 1, 4) = 'PE'#0#0) and
+    (Ord(Data[Offset + 5]) + 256 * Ord(Data[Offset + 6]) = {#Machine});
+end;
+
+function ReleasePatch(Version: String): Integer;
+var
+  Patch: String;
+begin
+  Patch := Copy(Version, 6, MaxInt);
+  Result := StrToIntDef(Patch, -1);
+  if (Version <> '10.0.' + IntToStr(Result)) then Result := -1;
+end;
+
+function HasCore(Root: String; Minimum: Integer): Boolean;
+var
+  Item: TFindRec;
+  Core, Base: String;
+begin
+  Result := False;
+  Base := Root + '\shared\Microsoft.NETCore.App\';
+  if not FindFirst(Base + '10.0.*', Item) then exit;
+  try
+    repeat
+      Core := Base + Item.Name + '\';
+      if (ReleasePatch(Item.Name) >= Minimum) and
+         FileExists(Core + 'System.Private.CoreLib.dll') and
+         NativeBinary(Root + '\host\fxr\' + Item.Name + '\hostfxr.dll') and
+         NativeBinary(Core + 'coreclr.dll') then begin
+        Result := True;
+        exit;
+      end;
+    until not FindNext(Item);
+  finally
+    FindClose(Item);
+  end;
+end;
+
+function HasRuntime(Root: String): Boolean;
+var
+  Item: TFindRec;
+  Desktop: String;
+  Patch: Integer;
+begin
+  Result := False;
+  Desktop := Root + '\shared\Microsoft.WindowsDesktop.App\';
+  if not FindFirst(Desktop + '10.0.*', Item) then exit;
+  try
+    repeat
+      Patch := ReleasePatch(Item.Name);
+      if (Patch >= 16) and
+         FileExists(Desktop + Item.Name + '\PresentationFramework.dll') and
+         FileExists(Desktop + Item.Name + '\Microsoft.WindowsDesktop.App.runtimeconfig.json') and
+         NativeBinary(Desktop + Item.Name + '\PresentationNative_cor3.dll') and HasCore(Root, Patch) then begin
+        Result := True;
+        exit;
+      end;
+    until not FindNext(Item);
+  finally
+    FindClose(Item);
+  end;
+end;
+
+function RuntimeRoot: String;
+begin
+  Result := GetEnv('DOTNET_ROOT_{#RuntimeArch}');
+  if Result = '' then Result := GetEnv('DOTNET_ROOT');
+  if Result = '' then Result := ExpandConstant('{commonpf64}\dotnet');
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Root, Inventory: String;
   Installed, Candidate: Int64;
 begin
   Root := ExpandConstant('{#InstallDir}');
+  if not HasRuntime(RuntimeRoot) then begin
+    Result := 'ELVIN requires the .NET 10 Desktop Runtime for Windows {#RuntimeArch}. ' +
+      'Cancel setup, install the latest matching Desktop Runtime (10.0.16 or later 10.0.x) from Microsoft, then retry: ' +
+      'https://dotnet.microsoft.com/download/dotnet/10.0';
+    Log(Result);
+    exit;
+  end;
   Result := 'Check the fixed ELVIN directory for links or overrides and verify ELVIN shortcut ownership.';
   if not SafeDestination then exit;
   Result := 'Exit ELVIN from its tray menu, including any development copy, and retry.';

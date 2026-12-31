@@ -44,7 +44,7 @@ jobs:
           $options = @{}
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $options.Tag = $env:GITHUB_REF_NAME }
           ./tools/Package.ps1 -Compiler "$env:RUNNER_TEMP/inno/ISCC.exe" -Smoke -OutputDirectory artifacts/Phase7D/hosted @options
-      - name: Check x64 installation in disposable runner
+      - name: Check runtime prerequisites and x64 installation in disposable runner
         env:
           ELVIN_RUNNER: ${{ runner.environment }}
         shell: pwsh

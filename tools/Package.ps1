@@ -29,13 +29,13 @@ function Assert-Machine($File, $Machine, [switch]$AllowPortable) {
 
 function Test-Payload($Directory, $Rid, $Revision) {
     $machine = if ($Rid -eq 'win-arm64') { 'Arm64' } else { 'Amd64' }
-    foreach ($leaf in 'Elvin.App.exe','Elvin.App.dll','coreclr.dll','hostfxr.dll','hostpolicy.dll','clrjit.dll',
-        'PresentationFramework.dll','PresentationNative_cor3.dll','wpfgfx_cor3.dll','libSkiaSharp.dll') {
+    foreach ($leaf in 'Elvin.App.exe','libSkiaSharp.dll') {
         Assert-Machine (Get-Item "$Directory/$leaf") $machine
     }
-    $frameworks = (Get-Content "$Directory/Elvin.App.runtimeconfig.json" -Raw | ConvertFrom-Json).runtimeOptions.includedFrameworks
-    if ('Microsoft.WindowsDesktop.App' -notin $frameworks.name -or 'Microsoft.NETCore.App' -notin $frameworks.name) {
-        throw 'Missing self-contained runtime'
+    $options = (Get-Content "$Directory/Elvin.App.runtimeconfig.json" -Raw | ConvertFrom-Json).runtimeOptions
+    if ($options.includedFrameworks -or 'Microsoft.WindowsDesktop.App' -notin $options.frameworks.name -or
+        'Microsoft.NETCore.App' -notin $options.frameworks.name -or ($options.frameworks.version -ne '10.0.0')) {
+        throw 'Expected external .NET 10 Desktop Runtime'
     }
     $deps = Get-Content "$Directory/Elvin.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
     if (!$deps.runtimeTarget.name.EndsWith("/$Rid")) { throw 'Wrong dependency target' }
@@ -83,7 +83,7 @@ try {
     dotnet test Elvin.slnx -c Release --no-build | Out-Host
     $packages = foreach ($rid in 'win-arm64','win-x64') {
         $payload = "$root/$rid"
-        dotnet publish src/Elvin.App -c Release -r $rid --self-contained true --no-restore -warnaserror -o $payload `
+        dotnet publish src/Elvin.App -c Release -r $rid --self-contained false --no-restore -warnaserror -o $payload `
             -p:PublishSingleFile=false -p:PublishTrimmed=false -p:PublishAot=false -p:PublishRepositoryUrl=true | Out-Host
         Get-ChildItem $payload -File -Filter '*.pdb' | Remove-Item
         Write-Distribution $payload $rid $revision "$root/installers"
@@ -107,6 +107,7 @@ try {
             $info.FileDescription.Trim() -cne "ELVIN Desktop Companion Setup ($rid)") { throw 'Wrong installer metadata' }
         & "$PSScriptRoot/VerifyBranding.ps1" -Publish $payload -Installer $package.FullName | Out-Host
         [pscustomobject]@{ Version=$version; Commit=$revision; Target=$rid; Compiler='Inno Setup 6.7.4';
+            Deployment='framework-dependent'; Prerequisite='Microsoft.WindowsDesktop.App 10.0.x'; MinimumPatch=16;
             Signing=(Get-AuthenticodeSignature $package.FullName).Status.ToString();
             AppSigning=(Get-AuthenticodeSignature "$payload/Elvin.App.exe").Status.ToString();
             Filename=$package.Name; Bytes=$package.Length; SHA256=(Get-FileHash $package.FullName).Hash }

@@ -6,6 +6,12 @@ function Assert-Rejected([scriptblock]$Check) {
     try { & $Check } catch { return }
     throw "Expected rejection: $Check"
 }
+$payload = 'Elvin.App.exe','Elvin.App.dll','Elvin.Core.dll','Elvin.Rendering.dll','Elvin.Windows.dll','SkiaSharp.dll','libSkiaSharp.dll',
+    'Elvin.App.runtimeconfig.json','Elvin.App.deps.json','LICENSE','ARTWORK-LICENSE.md','THIRD-PARTY-NOTICES.txt'
+Assert-FrameworkFiles $payload
+foreach ($extra in 'coreclr.dll','hostfxr.dll','PresentationNative_cor3.dll','D3DCompiler_47_cor3.dll','assets/character/unknown.dll') {
+    Assert-Rejected { Assert-FrameworkFiles ($payload + $extra) }
+}
 foreach ($invalid in '1.0','01.0.0','1.0.0-rc1','1.0.65536','1.0.0/other') {
     Assert-Rejected { Assert-ReleaseSource $invalid $commit '' }
 }

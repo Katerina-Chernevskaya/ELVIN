@@ -5,8 +5,10 @@ and unmodified sprite redistribution with ELVIN and forks are permitted with cre
 See the accompanying ARTWORK-LICENSE.md for attribution and scope.
 Third parties retain their respective rights. See docs/LICENSE-AUDIT.md in source.
 Distribution builds append the complete package license and notice files for
-Microsoft.NETCore.App and Microsoft.WindowsDesktop.App 10.0.16 (including WPF),
+Microsoft.NETCore.App.Host 10.0.16 (only the adapted apphost template) and
 SkiaSharp and NativeAssets.Win32 3.119.4 (including native third parties).
+Microsoft .NET 10 Desktop Runtime is installed separately, not redistributed.
+This software is based in part on the work of the Independent JPEG Group.
 Setup and uninstall use Inno Setup 6.7.4, https://jrsoftware.org/.
 
 Inno Setup License

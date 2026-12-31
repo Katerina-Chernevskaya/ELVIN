@@ -16,8 +16,5 @@ jobs:
       - run: dotnet restore Elvin.slnx --locked-mode -p:NuGetAuditMode=all -warnaserror
       - run: dotnet build Elvin.slnx -c Release --no-restore -warnaserror
       - run: dotnet test Elvin.slnx -c Release --no-build
-      - run: dotnet publish src/Elvin.App -c Release --no-build -o artifacts
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: elvin-windows-framework-dependent
-          path: artifacts/
+      - run: ./tools/TestDistribution.ps1
+      - run: dotnet publish src/Elvin.App -c Release --no-build --self-contained false -o artifacts

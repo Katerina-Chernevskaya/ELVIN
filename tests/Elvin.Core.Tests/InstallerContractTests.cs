@@ -42,6 +42,19 @@ public class InstallerContractTests
     }
 
     [Fact]
+    public void DesktopPrerequisiteIsArchitectureSpecificAndOffline()
+    {
+        Assert.Contains("Microsoft.WindowsDesktop.App", Script);
+        Assert.Contains("Microsoft.NETCore.App", Script);
+        Assert.Contains("DOTNET_ROOT_{#RuntimeArch}", Script);
+        Assert.Contains("$AA64", Script);
+        Assert.Contains("$8664", Script);
+        Assert.Contains("if not HasRuntime(RuntimeRoot) then begin", Script);
+        Assert.Contains("https://dotnet.microsoft.com/download/dotnet/10.0", Script);
+        Assert.DoesNotContain("DownloadTemporaryFile", Script);
+    }
+
+    [Fact]
     public void SetupDoesNotForceCloseOrLaunchSilently()
     {
         Assert.Contains(@"AppMutex=Local\ELVIN.Desktop.Companion", Script);

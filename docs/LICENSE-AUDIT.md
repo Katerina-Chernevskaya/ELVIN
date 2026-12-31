@@ -10,16 +10,15 @@ The 23-commit baseline history, 206 tracked paths, project declarations, build a
 
 ## Production inventory
 
-Exact NuGet pages: `https://www.nuget.org/packages/{ID}/{version}` with the IDs below, substituting `win-arm64` or `win-x64` for RID. Per-target SBOMs contain concrete URLs, NuGet purls, archive SHA-256, dependency edges, app revision and file hashes. Check the [app lock](../src/Elvin.App/packages.lock.json) and the published deps file together. Only the four external packages below enter each app payload.
+Exact NuGet pages: `https://www.nuget.org/packages/{ID}/{version}` with the IDs below, substituting `win-arm64` or `win-x64` for RID. Per-target SBOMs contain concrete URLs, NuGet purls, archive SHA-256, dependency edges, app revision and file hashes. Check the [app lock](../src/Elvin.App/packages.lock.json) and the published deps file together. Only SkiaSharp, its Win32 native library and the customized Microsoft apphost enter each app payload.
 
 | Package | Version / role | Attribution and treatment |
 |---|---|---|
-| Microsoft.NETCore.App.Runtime.RID | 10.0.16 self-contained | .NET Foundation and Contributors; Microsoft package. MIT plus runtime notices, including native dependencies. |
-| Microsoft.WindowsDesktop.App.Runtime.RID | 10.0.16 self-contained | .NET Foundation and Contributors; Microsoft package. MIT plus [WPF](https://github.com/dotnet/wpf/blob/v10.0.16/THIRD-PARTY-NOTICES.TXT) and [Windows Forms](https://github.com/dotnet/winforms/blob/v10.0.16/THIRD-PARTY-NOTICES.TXT) notices retained under notices/. |
+| Microsoft.NETCore.App.Host.RID | 10.0.16 | .NET Foundation and Contributors. Only the customized apphost executable ships. MIT and complete host-pack notices are included. |
 | SkiaSharp | 3.119.4 direct in Rendering | Xamarin, Inc. and Microsoft Corporation, MIT; retain license. |
 | SkiaSharp.NativeAssets.Win32 | 3.119.4 transitive | Same package-level attribution, MIT plus upstream native third-party terms. Preserve complete supplied notices, not MIT alone. |
 
-The [notice index and Inno license](../THIRD-PARTY-NOTICES.txt) are extended during installer packaging with the exact archives' licenses and supplied third-party notices. Both payloads must agree. Framework-dependent developer builds contain only the index and Inno text; do not distribute those as releases. SBOM MIT identifiers describe top-level software packages only. Embedded Skia, runtime native binaries such as vcruntime140_cor3.dll and compiler-generated setup/uninstall internals are not individually mapped to upstream releases. Check native redistribution terms, applicable acknowledgements and any source obligations before publication or commercial repackaging. File hashes are not a license determination.
+The [notice index and Inno license](../THIRD-PARTY-NOTICES.txt) are extended with licenses and notices from the three pinned archives. Apphost notices match across targets. Do not redistribute raw developer publishes. SBOM MIT identifiers describe package-level grants, not every native component. See the [component review](RELEASE-REVIEW.md).
 
 [Inno Setup 6.7.4](https://github.com/jrsoftware/issrc/blob/is-6_7_4/license.txt): Jordan Russell and Martijn Laan. Compiler build-only; setup and uninstall engines redistributed. This pinned text permits commercial use. Keep source notices and conditions, existing binary copyright and site references, acknowledge origin and mark modified versions. Do not generalize to another version; recheck terms before changes. No commercial purchase or signing identity is implied.
 

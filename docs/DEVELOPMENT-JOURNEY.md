@@ -8,11 +8,11 @@ Foreground geometry came before automatic anchoring. Signed pixel coordinates, a
 
 The owner reviewed real desktop behavior at acceptance gates. Automated tests protected boundaries and asset inventories; they could not prove the appearance of a pose or a real Windows sign-in. The [performance record](PERFORMANCE.md) separates measured work from assumptions. Its post-commit 60-cycle run covered 87.287 seconds of measured intervals, not hours. Rendering deduplication was assessed by scenario, not a blanket battery or CPU claim.
 
-Self-contained packaging traded larger installers for avoiding a separate runtime. The owner verified interactive installation, launch, preference retention and removal on ARM64; x64 emulation was not native hardware evidence. Release preparation adds GitHub Actions packaging, identity, native dependencies, attribution, file hashes and an explicit [rights review](LICENSE-AUDIT.md). AI-assisted implementation did not replace owner decisions or prove originality.
+Earlier private self-contained packaging traded larger installers for avoiding a separate runtime. The owner verified interactive installation, launch, preference retention and removal on ARM64; x64 emulation was not native hardware evidence. Release preparation adds GitHub Actions packaging, identity, native dependencies, attribution, file hashes and an explicit [rights review](LICENSE-AUDIT.md). AI-assisted implementation did not replace owner decisions or prove originality.
 
 ## Version 1.0.0 engineering snapshot
 
-The independent repository began with one root commit. Its release-clearance update adds offline artwork terms, a distribution test and runtime servicing, not a new companion mode. Using the same tracked-file method, this revision has 3,231 production, 2,103 test and 180 probe lines, 204 xUnit cases, 138 approved asset files and two Windows targets. The historical figures below are not the new Git history.
+The independent repository began with one root commit. Its release-clearance update adds offline artwork terms, a distribution test and runtime servicing, not a new companion mode. Using the same tracked-file method, that earlier revision has 3,231 production, 2,103 test and 180 probe lines, 204 xUnit cases, 138 approved asset files and two Windows targets. The historical figures below are not the new Git history.
 
 ## Historical development metrics
 
