@@ -1,11 +1,11 @@
 ELVIN Desktop Companion — distribution notices
 
 MIT covers original ELVIN code only. Normal use of bundled artwork in ELVIN
-is intended. No separate artwork or branding reuse rights are granted here.
-See ARTWORK-LICENSE.md in source. Public distribution awaits owner review.
+and unmodified sprite redistribution with ELVIN and forks are permitted with credit.
+See the accompanying ARTWORK-LICENSE.md for attribution and scope.
 Third parties retain their respective rights. See docs/LICENSE-AUDIT.md in source.
 Distribution builds append the complete package license and notice files for
-Microsoft.NETCore.App and Microsoft.WindowsDesktop.App 10.0.8 (including WPF),
+Microsoft.NETCore.App and Microsoft.WindowsDesktop.App 10.0.16 (including WPF),
 SkiaSharp and NativeAssets.Win32 3.119.4 (including native third parties).
 Setup and uninstall use Inno Setup 6.7.4, https://jrsoftware.org/.
 

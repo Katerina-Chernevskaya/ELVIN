@@ -1,6 +1,6 @@
 # ELVIN Desktop Companion — installation and verification
 
-These are **unsigned development packages**, not public releases. Version `1.0.0` follows the app; Diagnostics identifies the source revision. Windows may display an unknown publisher or SmartScreen warning. Verify provenance and hashes. Do not disable security controls. A checksum is not a publisher signature.
+ELVIN 1.0.0 is free and **unsigned**. Version `1.0.0` follows the app; Diagnostics identifies the source revision. Windows may display an unknown publisher or SmartScreen warning. Verify provenance and hashes. Do not disable security controls. A checksum is not a publisher signature.
 
 ## Choose a package
 
@@ -15,7 +15,7 @@ Inno Setup 6.7.4 uses a 32-bit x86 setup process under Windows compatibility sup
 
 ## Build from a clean checkout
 
-Use Windows, PowerShell 7.4+, Git with the selected source commit, .NET 10 SDK per `global.json` (tested 10.0.300), and [Inno Setup 6.7.4](https://github.com/jrsoftware/issrc/releases/tag/is-6_7_4). The first build needs NuGet packages and both runtime packs cached or reachable. The [pinned license](https://github.com/jrsoftware/issrc/blob/is-6_7_4/license.txt) permits commercial use subject to its notice, origin and modification conditions. Review runtime notices and applicable terms again before external distribution. The compiler is not bundled in ELVIN.
+Use Windows, PowerShell 7.4+, Git with the selected source commit, .NET 10 SDK per `global.json` (tested 10.0.405), and [Inno Setup 6.7.4](https://github.com/jrsoftware/issrc/releases/tag/is-6_7_4). The first build needs NuGet packages and both runtime packs cached or reachable. The [pinned license](https://github.com/jrsoftware/issrc/blob/is-6_7_4/license.txt) permits commercial use subject to its notice, origin and modification conditions. Review runtime notices and applicable terms again before external distribution. The compiler is not bundled in ELVIN.
 
 The official compiler installer SHA-256 is `A549929319F9120716677C685535CA4671E4B937B5FDC87E2585F32D8EB30E8C`. Check its hash and valid Pyrsys B.V. Authenticode signature. Use the vendor's portable mode (`/CURRENTUSER /PORTABLE=1 /NOICONS` with `/DIR` pointing to a temporary compiler directory). Local packaging checks ISCC and engine hashes and the script verifies the compiler version. The [hosted workflow](RELEASING.md) extracts a temporary copy and does not publish.
 

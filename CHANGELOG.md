@@ -1,4 +1,4 @@
-# ELVIN 1.0.0 — unpublished candidate
+# ELVIN 1.0.0
 
 Developer and publisher: Katerina Chernevskaya · © 2026 Katerina Chernevskaya.
 
@@ -6,4 +6,4 @@ Meet a photorealistic Maine Coon in Original or Royal Amethyst. Follow Cursor in
 
 Choose the self-contained Windows ARM64 or x64 installer by System type, verify SHA-256, exit ELVIN and run setup without elevation. **Unsigned**: metadata is not verified publisher identity. No automatic updates. Perching and fullscreen detection are best effort. Real sign-in, physical display/power changes, long endurance, upgrades and clean-machine coverage remain limited.
 
-Free, independent open-source software: MIT for original code only. See the attached LICENSE and THIRD-PARTY-NOTICES.txt, About ELVIN and the [user guide](docs/USER-GUIDE.md). Artwork terms are separate. Not approved for public distribution.
+Free, independent open-source software: MIT for original code only. See the attached LICENSE, ARTWORK-LICENSE.md and THIRD-PARTY-NOTICES.txt, About ELVIN and the [user guide](docs/USER-GUIDE.md). Unmodified character sprites may accompany ELVIN and forks with attribution; official branding is separate.

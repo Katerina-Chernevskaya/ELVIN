@@ -39,6 +39,15 @@ public class DistributionTests
     }
 
     [Fact]
+    public void ArtworkPermissionIsSeparateAndAttributed()
+    {
+        var terms = Read("ARTWORK-LICENSE.md");
+        Assert.Contains("unmodified approved character sprites with ELVIN and its forks", terms);
+        Assert.Contains("ELVIN character artwork — Katerina Chernevskaya", terms);
+        Assert.Contains("ARTWORK-LICENSE.md", Read("THIRD-PARTY-NOTICES.txt"));
+    }
+
+    [Fact]
     public void PackagingDoesNotGrantPublicationRights()
     {
         var workflow = Read("package.yml");

@@ -16,13 +16,13 @@
         </StackPanel>
       </DockPanel>
       <TextBlock x:Name="Identity" TextWrapping="Wrap" />
-      <TextBlock Margin="0,10" TextWrapping="Wrap" Text="Source code license: MIT · Artwork excluded" />
+      <TextBlock Margin="0,10" TextWrapping="Wrap" Text="Original software: MIT · Artwork and branding: separate terms" />
       <TextBlock Text="Build commit" FontWeight="SemiBold" />
       <TextBox x:Name="Revision" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas"
                AutomationProperties.Name="Build commit" Margin="0,4,0,14" />
       <WrapPanel>
         <Button Click="OpenProject" Margin="0,0,8,8" Content="_GitHub link" />
-        <Button Click="OpenNotices" Margin="0,0,0,8" Content="Third-party _notices" />
+        <Button Click="OpenNotices" Margin="0,0,0,8" Content="_Licenses and notices" />
       </WrapPanel>
       <Button HorizontalAlignment="Right" Width="90" IsCancel="True" Click="CloseWindow" Content="_Close" />
     </StackPanel>

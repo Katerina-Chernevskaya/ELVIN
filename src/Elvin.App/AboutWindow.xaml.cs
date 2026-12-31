@@ -9,7 +9,7 @@ namespace Elvin.App;
 
 public partial class AboutWindow : Window
 {
-    private static readonly string Notices = Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.txt");
+    private static readonly string[] Notices = ["LICENSE", "ARTWORK-LICENSE.md", "THIRD-PARTY-NOTICES.txt"];
 
     public AboutWindow()
     {
@@ -22,7 +22,8 @@ public partial class AboutWindow : Window
     }
 
     internal bool IsReady => Portrait.Source is BitmapSource { PixelWidth: 256, PixelHeight: 256 } &&
-        Identity.Text.Contains("Katerina Chernevskaya", StringComparison.Ordinal) && File.Exists(Notices);
+        Identity.Text.Contains("Katerina Chernevskaya", StringComparison.Ordinal) &&
+        Array.TrueForAll(Notices, name => File.Exists(Path.Combine(AppContext.BaseDirectory, name)));
 
     private void CloseWindow(object sender, RoutedEventArgs args) => Close();
     private void OpenProject(object sender, RoutedEventArgs args) =>
@@ -30,10 +31,14 @@ public partial class AboutWindow : Window
 
     private void OpenNotices(object sender, RoutedEventArgs args)
     {
-        try { ShowText("Third-party notices", File.ReadAllText(Notices), 480); }
+        try
+        {
+            var texts = Array.ConvertAll(Notices, name => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, name)));
+            ShowText("Licenses and notices", string.Join("\n\n", texts), 480);
+        }
         catch (Exception error) when (error is UnauthorizedAccessException or IOException)
         {
-            MessageBox.Show(this, "Cannot read " + Notices, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, "Cannot read the installed licenses and notices.", Title, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

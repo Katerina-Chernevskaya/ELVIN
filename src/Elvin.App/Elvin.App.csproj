@@ -14,7 +14,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="../../assets/branding/png/elvin-256.png" Link="Avatar.png" />
-    <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../LICENSE;../../ARTWORK-LICENSE.md;../../THIRD-PARTY-NOTICES.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <ProjectReference Include="../Elvin.Core/Elvin.Core.csproj" />
     <ProjectReference Include="../Elvin.Windows/Elvin.Windows.csproj" />
     <ProjectReference Include="../Elvin.Rendering/Elvin.Rendering.csproj" />

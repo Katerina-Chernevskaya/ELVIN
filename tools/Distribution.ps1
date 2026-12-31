@@ -16,17 +16,17 @@ function Write-Distribution($Payload, $Rid, $Revision, $Destination) {
     $pins = @{
         'SkiaSharp/3.119.4' = 'E32A449D31945C0B9D169EB5BC676E1E3F589AAB69888E49D703FDC1C384C176'
         'SkiaSharp.NativeAssets.Win32/3.119.4' = '5A5698B1B4E1FDC9FFE9868DF6874DB5FA69F21A4DE76BA71A01A542E9B43391'
-        'Microsoft.NETCore.App.Runtime.win-x64/10.0.8' = 'BACAC504B1398A5E60B64204E32143C1D2F0CA56FB1127D8157E4D20AC880411'
-        'Microsoft.NETCore.App.Runtime.win-arm64/10.0.8' = '9707D0C95C1A298AFF6CD2E6B3987B7271646653E75D3EE1000B2D447850DBBE'
-        'Microsoft.WindowsDesktop.App.Runtime.win-x64/10.0.8' = 'ECAD7A91E6846EEE9F9B17381733360EB3EAA54C3DA6242472450AA3884EB6FE'
-        'Microsoft.WindowsDesktop.App.Runtime.win-arm64/10.0.8' = '4C08650661998B5195D67CE71D8D1D06105382EDFB54634B0E32963137BAF52E'
+        'Microsoft.NETCore.App.Runtime.win-x64/10.0.16' = 'E5ECD16B22CC7E7268A7974845E343F893749E17D60A0C5AF3913401C534BCFC'
+        'Microsoft.NETCore.App.Runtime.win-arm64/10.0.16' = '22B55EC8111F30081720602990045F55504DA460C1447CFC905D34D1D65B0620'
+        'Microsoft.WindowsDesktop.App.Runtime.win-x64/10.0.16' = '78F2004AA778CD044CDCB0250B4D389FF12C5263EB3BE856DD2DB9991BD4ECB2'
+        'Microsoft.WindowsDesktop.App.Runtime.win-arm64/10.0.16' = '6772881263ADA4AA10E30E0E5C1495DCA579806B32D3BCD329419E1494895B38'
     }
     $cache = (Get-Content src/Elvin.App/obj/project.assets.json -Raw | ConvertFrom-Json -AsHashtable).packageFolders.Keys | Select-Object -First 1
     $deps = Get-Content "$Payload/Elvin.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
     $target = $deps.targets[$deps.runtimeTarget.name]
     $notices = Get-Content THIRD-PARTY-NOTICES.txt -Raw
     foreach ($repo in 'wpf','winforms') {
-        $notices += "`n`ndotnet/$repo v10.0.8`n" + (Get-Content "docs/notices/$repo.txt" -Raw)
+        $notices += "`n`ndotnet/$repo v10.0.16`n" + (Get-Content "docs/notices/$repo.txt" -Raw)
     }
     $edges = foreach ($entry in $target.GetEnumerator()) {
         $children = @(foreach ($child in $entry.Value.dependencies.psbase.Keys) { "$child/$($entry.Value.dependencies[$child])" })

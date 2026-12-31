@@ -10,10 +10,14 @@ The owner reviewed real desktop behavior at acceptance gates. Automated tests pr
 
 Self-contained packaging traded larger installers for avoiding a separate runtime. The owner verified interactive installation, launch, preference retention and removal on ARM64; x64 emulation was not native hardware evidence. Release preparation adds GitHub Actions packaging, identity, native dependencies, attribution, file hashes and an explicit [rights review](LICENSE-AUDIT.md). AI-assisted implementation did not replace owner decisions or prove originality.
 
+## Version 1.0.0 engineering snapshot
+
+The independent repository began with one root commit. Its release-clearance update adds offline artwork terms, a distribution test and runtime servicing, not a new companion mode. Using the same tracked-file method, this revision has 3,231 production, 2,103 test and 180 probe lines, 204 xUnit cases, 138 approved asset files and two Windows targets. The historical figures below are not the new Git history.
+
 ## Historical development metrics
 
 These counts describe development **before** this repository. Its new history starts with one source snapshot, not the development commits. The Phase 7B acceptance milestone had 23 commits, 14 roadmap entries including Phase 0 and 4B.1, four production projects, one solution test project and 199 passing xUnit tests. At Phase 7C implementation the historical count reached 24 commits and 203 passing tests.
 
 Counting tracked C# and XAML lines including blanks, production grew from 3,128 to 3,226 lines and tests from 2,042 to 2,094; the separate probe stayed at 180. These are milestone measurements, not an effort estimate or a count of commits in this repository.
 
-The approved tree contains 120 frame PNG paths in two palettes, not 120 unique drawings. Phase 7B packages.json records two architectures: ARM64 75,634,406 bytes and x64 81,700,089 bytes. Phase 7C resolves 16 distinct NuGet package IDs in the test graph, including SkiaSharp and its two native packages. Each distributed target has four external package entries including two framework packs. See the candidate packages.json for current installer sizes; never substitute baseline checksums.
+The approved tree contains 120 frame PNG paths in two palettes, not 120 unique drawings. Phase 7B packages.json records two architectures: ARM64 75,634,406 bytes and x64 81,700,089 bytes. Phase 7C resolves 16 distinct NuGet package IDs in the test graph, including SkiaSharp and its two native packages. Each distributed target has four external package entries including two framework packs. See the release packages.json for current installer sizes; never substitute baseline checksums.

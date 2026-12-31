@@ -23,6 +23,12 @@ Invoke-Setup $arm '' -Reject
 if (Test-Path $root) { throw 'Wrong architecture installed' }
 Invoke-Setup $setup 'desktopicon'
 if (!(Test-Path $desktop) -or !(Test-Path $start)) { throw 'Missing shortcut' }
+foreach ($notice in 'LICENSE','ARTWORK-LICENSE.md','THIRD-PARTY-NOTICES.txt') {
+    if ((Get-FileHash "$root/$notice").Hash -ne (Get-FileHash "$Directory/installers/$notice").Hash) {
+        throw "Installed notice mismatch: $notice"
+    }
+}
+Write-Host 'Installed software license, artwork license and complete notices verified.'
 foreach ($line in Get-Content "$Directory/installers/win-x64.sha256") {
     if ((Get-FileHash -LiteralPath "$root\$($line.Substring(66))").Hash -ne $line.Substring(0,64)) { throw 'Installed bytes differ' }
 }

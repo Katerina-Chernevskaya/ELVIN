@@ -6,19 +6,21 @@
 
 Choose Original or Royal Amethyst, adjust size and response, and watch ELVIN blink, rest, sleep and wake. The transparent companion lets clicks pass through and can hide during fullscreen work. ELVIN runs offline without a service, account, keyboard capture or elevation.
 
-**Status:** Phase 7C accepted · v1.0.0 release candidate under review. The unsigned ARM64 and x64 verification installers are not a public release. See [installation, checksums and outstanding verification](docs/INSTALLATION.md).
+## Installation
+
+Download the matching installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/Katerina-Chernevskaya/ELVIN/releases). **Version 1.0.0 is unsigned.** Compare `Get-FileHash .\ELVIN-1.0.0-Setup-win-arm64.exe -Algorithm SHA256` (substitute x64 as needed) with the published hash. Stop on mismatch or if Windows blocks setup. Do not disable Windows protections. See [installation and verification](docs/INSTALLATION.md).
 
 **Developer and publisher:** Katerina Chernevskaya · © 2026 Katerina Chernevskaya. Free independent project developed with AI assistance. [MIT](LICENSE) covers original software, **not** [artwork and branding](docs/ASSET-PROVENANCE.md) or [third-party components](docs/LICENSE-AUDIT.md). No ads, telemetry, subscription or automatic updates.
 
-For an approved test build, match **Settings → System → About → System type** to the ARM64 or x64 installer, verify SHA-256, exit any running copy and install as yourself. No separate runtime needed. Open ELVIN from Start, then right-click the purple portrait near the clock for placement, appearance, Settings, Diagnostics or About. Following intentionally uses a reclining pose. Fullscreen detection and window support are best effort; checksums do not authenticate the publisher.
+Match **Settings → System → About → System type** to the ARM64 or x64 installer, verify SHA-256, exit any running copy and install as yourself. No separate runtime needed. Open ELVIN from Start, then right-click the purple portrait near the clock for placement, appearance, Settings, Diagnostics or About. Following intentionally uses a reclining pose. Fullscreen detection and window support are best effort; checksums do not authenticate the publisher.
 
-[User guide](docs/USER-GUIDE.md) · [Candidate notes](CHANGELOG.md) · [Release procedure](docs/RELEASING.md) · [Development journey](docs/DEVELOPMENT-JOURNEY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[User guide](docs/USER-GUIDE.md) · [Release notes](CHANGELOG.md) · [Release procedure](docs/RELEASING.md) · [Development journey](docs/DEVELOPMENT-JOURNEY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 [Privacy and local data](PRIVACY.md) · [Artwork rights](ARTWORK-LICENSE.md) · [Project](https://github.com/Katerina-Chernevskaya/ELVIN)
 
 ## Development
 
-Core owns deterministic logic, Windows isolates native queries, Rendering draws sprites, and App owns the tray, WPF windows and lifecycle. Use Windows 10/11 and .NET SDK 10.0.300 with Windows Desktop. The first restore needs NuGet access unless dependencies are cached. From the repository root:
+Core owns deterministic logic, Windows isolates native queries, Rendering draws sprites, and App owns the tray, WPF windows and lifecycle. Use Windows 10/11 and .NET SDK 10.0.405 with Windows Desktop. The first restore needs NuGet access unless dependencies are cached. From the repository root:
 
 ```powershell
 ./tools/VerifyAssets.ps1

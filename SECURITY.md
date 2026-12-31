@@ -1,5 +1,9 @@
-# Private reporting proposal — owner review required
+# Security policy
 
-Use the project's GitHub Security → Report a vulnerability **only if available**. Otherwise ask the maintainer through an existing private channel for a confidential route before sharing details. Do not post sensitive information in issues, discussions or public logs. No public intake channel or response time is promised. Confirm a working private route before opening the repository.
+Security fixes target the latest stable ELVIN release. Earlier builds and development snapshots have no separate maintenance stream. There is no automatic updater: use [official releases](https://github.com/Katerina-Chernevskaya/ELVIN/releases) and check the matching SHA-256 record. Version 1.0.0 is unsigned; hashes do not authenticate the publisher. Never disable Windows protections.
 
-Include the version, commit, Windows architecture, impact and minimal redacted reproduction. Exclude private documents, settings, window contents and credentials. Maintainers should acknowledge privately, assess affected versions, verify a fix and coordinate disclosure. Candidates are unsigned. Never disable Windows protection to run a build.
+## Report privately
+
+Use **Security → Report a vulnerability** in [ELVIN security advisories](https://github.com/Katerina-Chernevskaya/ELVIN/security/advisories). If the button is unavailable, do not submit details in public; wait for the confidential channel or ask for it without disclosing the issue. Do not use public issues, pull requests or CI logs for reports.
+
+Include version, build revision, Windows architecture, impact and minimal redacted steps. Exclude private files, screenshots, settings, credentials and identifying paths. Maintainers should acknowledge privately, assess affected builds, coordinate a fix and publish an advisory when appropriate. No response deadline is guaranteed.

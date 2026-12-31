@@ -5,7 +5,7 @@ $version = ([xml](Get-Content "$PSScriptRoot/../Directory.Build.props" -Raw)).Pr
 Assert-ReleaseSource $version $Revision ''
 $records = Get-Content "$Directory/packages.json" -Raw | ConvertFrom-Json
 if ($records.Count -ne 2) { throw 'Expected two installers' }
-$expected = @('LICENSE','THIRD-PARTY-NOTICES.txt','packages.json')
+$expected = @('LICENSE','ARTWORK-LICENSE.md','THIRD-PARTY-NOTICES.txt','packages.json')
 foreach ($rid in 'win-arm64','win-x64') {
     $record = @($records | Where-Object Target -CEQ $rid)
     $name = "ELVIN-$version-Setup-$rid.exe"
@@ -25,7 +25,7 @@ foreach ($rid in 'win-arm64','win-x64') {
     $inventory = @(Get-Content "$Directory/$rid.sha256")
     $entries = @($app.components | ForEach-Object { "$($_.hashes[0].content)  $($_.name.Replace('/','\'))" })
     if (Compare-Object $inventory $entries) { throw "Inventory mismatch: $rid" }
-    foreach ($notice in 'LICENSE','THIRD-PARTY-NOTICES.txt') {
+    foreach ($notice in 'LICENSE','ARTWORK-LICENSE.md','THIRD-PARTY-NOTICES.txt') {
         if ("$((Get-FileHash "$Directory/$notice").Hash)  $notice" -notin $entries) { throw "Missing $notice" }
     }
 }

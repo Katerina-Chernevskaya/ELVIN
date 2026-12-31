@@ -13,4 +13,4 @@ The manifests index 120 frame paths (60 per palette, including shared content). 
 
 Run `./tools/VerifyAssets.ps1` from PowerShell 7.4+. Both workflows check the inventory without Git history. It detects drift, not authenticity if both assets and inventory are replaced. Never regenerate it automatically during builds. Require owner approval, independent package comparison and metadata review for changes. See [artwork scope](../ARTWORK-LICENSE.md).
 
-**Proposal, not a grant:** permit normal display and use with ELVIN and distribution of intact approved bundles with attribution. Decide separately on source redistribution of raw frames, derivatives, commercial reuse, forks and use of the name/portrait as a mark. Review reference permissions and generation terms before public visibility or release. No MIT grant for photos, sprites, portrait, logo or icon. No restriction on MIT code reuse is intended.
+The [artwork license](../ARTWORK-LICENSE.md) permits normal display with ELVIN and redistribution of unmodified approved character sprites with ELVIN and forks with attribution. It does not cover private reference photos or confer official publisher identity.

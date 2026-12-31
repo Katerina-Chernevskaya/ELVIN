@@ -90,6 +90,7 @@ try {
         $version = Test-Payload $payload $rid $revision
         Assert-Identity (Get-Item "$payload/Elvin.App.exe").VersionInfo $expected $revision
         if ((Get-FileHash LICENSE).Hash -ne (Get-FileHash "$payload/LICENSE").Hash) { throw 'Wrong code license' }
+        if ((Get-FileHash ARTWORK-LICENSE.md).Hash -ne (Get-FileHash "$payload/ARTWORK-LICENSE.md").Hash) { throw 'Wrong artwork license' }
         $inventory = "$root/checksums/$rid.sha256"
         Get-ChildItem $payload -Recurse -File | Sort-Object FullName | ForEach-Object {
             $relative = [IO.Path]::GetRelativePath($payload, $_.FullName)
@@ -112,7 +113,7 @@ try {
     }
     $release = "$root/installers"
     if ((Get-FileHash "$root/win-arm64/THIRD-PARTY-NOTICES.txt").Hash -ne (Get-FileHash "$root/win-x64/THIRD-PARTY-NOTICES.txt").Hash) { throw 'Notice mismatch' }
-    Copy-Item "$root/win-arm64/THIRD-PARTY-NOTICES.txt",LICENSE,"$root/checksums/*.sha256" -Destination $release
+    Copy-Item "$root/win-arm64/THIRD-PARTY-NOTICES.txt",LICENSE,ARTWORK-LICENSE.md,"$root/checksums/*.sha256" -Destination $release
     $packages | ConvertTo-Json | Set-Content "$release/packages.json"
     Get-ChildItem $release -File | Sort-Object Name | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" } | Set-Content "$root/checksums/SHA256SUMS.txt" -Encoding ascii
     Copy-Item "$root/checksums/SHA256SUMS.txt" $release

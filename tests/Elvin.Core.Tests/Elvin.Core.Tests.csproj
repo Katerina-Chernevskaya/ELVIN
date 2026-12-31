@@ -4,7 +4,7 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
-    <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.txt;../../Directory.Build.props;../../.github/workflows/package.yml" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../LICENSE;../../ARTWORK-LICENSE.md;../../THIRD-PARTY-NOTICES.txt;../../Directory.Build.props;../../.github/workflows/package.yml" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../installer/Elvin.iss" Link="installer/Elvin.iss" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../assets/branding/**/*" LinkBase="assets/branding" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
